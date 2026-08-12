@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBM SPSS Statistics: Comprehensive Beginner's Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            background-color: #f4f7f6;
+        }
+        h1 {
+            color: #0d47a1;
+            text-align: center;
+            border-bottom: 3px solid #1976d2;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #1565c0;
+            margin-top: 0;
+        }
+        h3 {
+            color: #1976d2;
+        }
+        .module {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .example-box {
+            background: #e3f2fd;
+            border-left: 5px solid #1976d2;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .example-title {
+            font-weight: bold;
+            color: #0d47a1;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #1976d2;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        code {
+            background-color: #eeeeee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #d32f2f;
+        }
+        .step-list {
+            padding-left: 20px;
+        }
+        .step-list li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>IBM SPSS Statistics: Step-by-Step Learning Guide</h1>
+
+    <div class="module">
+        <h2>Module 1: Understanding the Workspace</h2>
+        <p>Before analyzing any data, you must understand the two main windows in SPSS. Unlike Excel, which keeps everything on one sheet, SPSS separates your raw data from your results.</p>
+        <ul>
+            <li><strong>The Data Editor:</strong> This is where you enter and manage your data. It contains two critical tabs at the bottom: <em>Data View</em> and <em>Variable View</em>.</li>
+            <li><strong>The Output Viewer:</strong> Whenever you run a calculation or create a chart, SPSS opens a completely separate window called the Output Viewer. This keeps your raw data clean and gives you a report-style document that you can save or export to Word/PDF.</li>
+        </ul>
+    </div>
+
+    <div class="module">
+        <h2>Module 2: The Blueprint (Variable View)</h2>
+        <p>You cannot enter data into SPSS until you define what the data is. The <strong>Variable View</strong> tab is your dictionary or blueprint. Each row in Variable View represents a single variable (e.g., a survey question or a financial metric).</p>
+        
+        <h3>Key Columns You Must Fill Out:</h3>
+        <ul class="step-list">
+            <li><strong>Name:</strong> A short, unique identifier for the variable (e.g., <code>Cash_Balance</code>). <em>Rules: No spaces, cannot start with a number.</em></li>
+            <li><strong>Label:</strong> The full, readable description (e.g., "End of Day Cash Vault Balance in USD"). This is what will appear on your final charts.</li>
+            <li><strong>Values:</strong> Used for categorical data. Instead of typing text, you assign numbers to text categories (e.g., 1 = Manager, 2 = Teller).</li>
+            <li><strong>Missing:</strong> Tells SPSS how to handle blank or invalid data (e.g., setting -99 to mean "Data Not Available").</li>
+            <li><strong>Measure:</strong> The mathematical type of data:
+                <ul>
+                    <li><em>Nominal:</em> Categories with no order (e.g., Branch Location, Gender).</li>
+                    <li><em>Ordinal:</em> Ordered categories (e.g., Satisfaction from 1 to 5, Low/Medium/High).</li>
+                    <li><em>Scale:</em> Continuous, measurable numbers (e.g., Cash Amount, Age, Processing Time).</li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="example-box">
+            <div class="example-title">Example: Cash Management Study Setup</div>
+            <p>Imagine you are researching how different bank branches manage their daily cash flow. You would set up Variable View like this:</p>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Label</th>
+                    <th>Values</th>
+                    <th>Measure</th>
+                </tr>
+                <tr>
+                    <td>Branch_ID</td>
+                    <td>Numeric</td>
+                    <td>Location of Bank Branch</td>
+                    <td>1 = Main, 2 = North, 3 = South</td>
+                    <td>Nominal</td>
+                </tr>
+                <tr>
+                    <td>Vault_Bal</td>
+                    <td>Numeric</td>
+                    <td>Closing Vault Balance (USD)</td>
+                    <td>None</td>
+                    <td>Scale</td>
+                </tr>
+                <tr>
+                    <td>Recon_Time</td>
+                    <td>Numeric</td>
+                    <td>Minutes to Reconcile Cash</td>
+                    <td>None</td>
+                    <td>Scale</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="module">
+        <h2>Module 3: Entering the Data (Data View)</h2>
+        <p>Once your blueprint is built in Variable View, click the <strong>Data View</strong> tab. The interface flips: the variables you just defined are now the column headers.</p>
+        <ul class="step-list">
+            <li><strong>Columns = Variables:</strong> Each column is one specific metric or question.</li>
+            <li><strong>Rows = Cases:</strong> Each row is one single entity being measured. This could be one survey respondent, one specific bank transaction, or one day of financial records.</li>
+        </ul>
+
+        <div class="example-box">
+            <div class="example-title">Example: Entering Cash Data</div>
+            <p>If you collected data from three branches, your Data View would look like this (notice we enter the number '1' for Branch_ID, not the word 'Main'):</p>
+            <table>
+                <tr>
+                    <th>Branch_ID</th>
+                    <th>Vault_Bal</th>
+                    <th>Recon_Time</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>150000.00</td>
+                    <td>45</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>85000.00</td>
+                    <td>30</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>120000.00</td>
+                    <td>65</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="module">
+        <h2>Module 4: Manipulating Data (Transform Menu)</h2>
+        <p>Often, raw data isn't ready for analysis. The <strong>Transform</strong> menu allows you to clean or alter your data without changing the original numbers.</p>
+        
+        <h3>Key Tools:</h3>
+        <ul class="step-list">
+            <li><strong>Compute Variable:</strong> Creates a new variable by performing math on existing ones. (e.g., Creating a new variable called <code>Total_Assets</code> by adding <code>Cash</code> + <code>Investments</code>).</li>
+            <li><strong>Recode into Different Variables:</strong> Groups continuous data into categories.</li>
+        </ul>
+
+        <div class="example-box">
+            <div class="example-title">Example: Categorizing Processing Time</div>
+            <p>You have the exact minutes it takes to reconcile cash (<code>Recon_Time</code>), but you want to categorize them to see who is slow vs. fast. You use <em>Transform > Recode into Different Variables</em>:</p>
+            <ul>
+                <li>0 to 30 minutes ➔ New Value: 1 (Label: "Fast")</li>
+                <li>31 to 60 minutes ➔ New Value: 2 (Label: "Standard")</li>
+                <li>61+ minutes ➔ New Value: 3 (Label: "Slow")</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module">
+        <h2>Module 5: Running the Analysis (Analyze Menu)</h2>
+        <p>The <strong>Analyze</strong> menu is the heart of SPSS. This is where you generate statistics.</p>
+        
+        <ul class="step-list">
+            <li><strong>Frequencies (Analyze > Descriptive Statistics > Frequencies):</strong> Best for Nominal/Categorical data. It tells you counts and percentages. <em>(e.g., How many transactions occurred at Branch 1 vs. Branch 2?)</em></li>
+            <li><strong>Descriptives (Analyze > Descriptive Statistics > Descriptives):</strong> Best for Scale/Continuous data. Gives you the Mean (average), Minimum, Maximum, and Standard Deviation. <em>(e.g., What is the average cash vault balance across all branches?)</em></li>
+            <li><strong>Compare Means (Analyze > Compare Means > Independent-Samples T-Test):</strong> Used to see if the averages of two groups are significantly different. <em>(e.g., Does the Main Branch take significantly longer to reconcile cash than the South Branch?)</em></li>
+        </ul>
+    </div>
+
+    <div class="module">
+        <h2>Module 6: Reading the Output Viewer</h2>
+        <p>After clicking "OK" on any analysis, look at the Output Viewer. SPSS generates tables automatically.</p>
+        <p><strong>What to look for:</strong></p>
+        <ul class="step-list">
+            <li><strong>N:</strong> This stands for Number. It tells you how many valid cases were analyzed. Always check this to ensure missing data didn't ruin your sample size.</li>
+            <li><strong>Sig. (p-value):</strong> In statistical tests (like T-Tests or ANOVA), you will see a column labeled "Sig." or "p". If this number is less than <strong>0.05</strong>, it means your result is statistically significant (i.e., the difference is likely real, not just a random coincidence).</li>
+        </ul>
+        
+        <div class="example-box">
+            <div class="example-title">Example: Exporting to your Thesis</div>
+            <p>When you have a beautiful Descriptive Statistics table showing the average cash balances, simply right-click the table in the Output Viewer, select <strong>Copy Special</strong>, and paste it as a formatted table directly into your Microsoft Word document.</p>
+        </div>
+    </div>
+
+</body>
+</html>
